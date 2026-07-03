@@ -27,7 +27,7 @@ export const MainPage = () => {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 overflow-hidden">
       <nav
         className={`border-b transition-all duration-500 backdrop-blur-xl ${
           navWhite
@@ -75,7 +75,7 @@ export const MainPage = () => {
           >
             <ul className="mt-4 flex flex-col  gap-2 rounded-3xl  bg-slate-950/95 p-4 text-sm font-medium shadow-xl shadow-slate-950/40 lg:mt-0 lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
               {navItems.map((item) => (
-                <li key={item.href} >
+                <li key={item.href}>
                   <a
                     href={item.href}
                     onClick={() => setIsOpen(false)}

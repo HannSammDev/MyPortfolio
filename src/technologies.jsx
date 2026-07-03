@@ -68,19 +68,19 @@ export const Technologies = () => {
   return (
     <section
       id="technologies"
-      className="relative z-10 px-4 py-10 lg:px-8"
+      className="relative z-10 px-4 py-10 lg:px-8 overflow-hidden"
       style={{ backgroundColor: "#0a1628" }}
     >
       <div className="max-w-6xl mx-auto">
         <div className="mb-8 text-center">
-          <div className="inline-flex items-center justify-center gap-3 mb-4">
-            <span className="h-1.5 w-20 rounded-full bg-sky-500"></span>
-            <h2 className="text-3xl font-bold text-white">
+          <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-4 flex-wrap">
+            <span className="h-1.5 w-8 sm:w-20 rounded-full bg-sky-500"></span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
               Technologies I Use
             </h2>
-            <span className="h-1.5 w-20 rounded-full bg-sky-500"></span>
+            <span className="h-1.5 w-8 sm:w-20 rounded-full bg-sky-500"></span>
           </div>
-          <p className="mx-auto max-w-2xl text-sm text-slate-300">
+          <p className="mx-auto max-w-2xl text-xs sm:text-sm text-slate-300">
             I build modern user experiences with React, Tailwind, Firebase, and
             polished icon systems like Ant Design.
           </p>

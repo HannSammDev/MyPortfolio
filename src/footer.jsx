@@ -1,17 +1,16 @@
-import React from 'react';
-import { Divider } from 'primereact/divider';
-import { Button } from 'primereact/button';
-import { Tooltip } from 'primereact/tooltip';
-import { FaLinkedin, FaFacebookSquare } from 'react-icons/fa';
-import { BiLogoGmail } from 'react-icons/bi';
+import React from "react";
+import { Divider } from "primereact/divider";
+import { Button } from "primereact/button";
+import { Tooltip } from "primereact/tooltip";
+import { FaLinkedin, FaFacebookSquare } from "react-icons/fa";
+import { BiLogoGmail } from "react-icons/bi";
 
 export const Footer = () => {
   return (
     <>
       <Tooltip target=".social-btn" />
-      <footer className="bg-gradient-to-r from-gray-950 via-gray-900 to-gray-900 text-gray-300 px-6 py-10">
+      <footer className="bg-gradient-to-r from-gray-950 via-gray-900 to-gray-900 text-gray-300 px-6 py-10 overflow-hidden">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-         
           {/* <div className="text-center md:text-left">         
             <img
               src="./profile.jpg"
@@ -25,21 +24,30 @@ export const Footer = () => {
             <Button
               icon={<FaLinkedin size={20} />}
               className="social-btn transition-transform hover:scale-110  p-button-rounded p-button-outlined border-blue-500 text-blue-500 hover hover:bg-blue-500 hover:text-white focus:ring-2 focus:ring-blue-300 rounded-full p-1"
-              onClick={() => window.open('https://www.linkedin.com/in/your-username', '_blank')}
+              onClick={() =>
+                window.open(
+                  "https://www.linkedin.com/in/your-username",
+                  "_blank",
+                )
+              }
               aria-label="LinkedIn"
               // tooltip="LinkedIn"
             />
             <Button
               icon={<FaFacebookSquare size={20} />}
               className="social-btn transition-transform hover:scale-110 p-button-rounded p-button-outlined border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white focus:ring-2 focus:ring-blue-200 rounded-full p-1"
-              onClick={() => window.open('https://www.facebook.com/your-username', '_blank')}
+              onClick={() =>
+                window.open("https://www.facebook.com/your-username", "_blank")
+              }
               aria-label="Facebook"
               // tooltip="Facebook"
             />
             <Button
               icon={<BiLogoGmail size={20} />}
               className="social-btn transition-transform hover:scale-110 p-button-rounded p-button-outlined border-red-500 text-red-500 hover:bg-red-500 hover:text-white focus:ring-2 focus:ring-red-300 rounded-full p-1"
-              onClick={() => (window.location = 'mailto:hannsammbeleganio@gmail.com')}
+              onClick={() =>
+                (window.location = "mailto:hannsammbeleganio@gmail.com")
+              }
               aria-label="Email"
               // tooltip="Email Me"
             />
@@ -48,7 +56,6 @@ export const Footer = () => {
 
         <Divider className="my-8 border-t border-gray-700" />
 
-      
         <p className="text-center text-sm text-gray-500">
           &copy; {new Date().getFullYear()} HSDev. All rights reserved.
         </p>

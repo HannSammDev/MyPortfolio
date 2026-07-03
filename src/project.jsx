@@ -1,10 +1,10 @@
 ﻿import React from "react";
-import { Image } from 'primereact/image';
+import { Image } from "primereact/image";
 import { Button } from "primereact/button";
 import AOS from "aos";
 
 import { useEffect } from "react";
-import { Card } from 'primereact/card';
+import { Card } from "primereact/card";
 
 const projectData = [
   {
@@ -42,7 +42,7 @@ const projectData = [
     tech: ["ReactJS", "JavaScript", "Tailwind", "Firebase"],
     // liveUrl: "https://health-care-rho-eight.vercel.app/",
     built: "React + Tailwind",
-    button: "SOON"
+    button: "SOON",
   },
 ];
 
@@ -55,18 +55,20 @@ export const Project = () => {
 
   return (
     <section
-      className="px-4 py-8 lg:px-8"
+      className="px-4 py-8 lg:px-8 overflow-hidden"
       id="project"
       style={{ backgroundColor: "#0a0f2c" }}
     >
       <div className="max-w-6xl mx-auto">
         <div className="mb-6 text-center">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <span className="h-1 w-16 rounded-full bg-blue-400"></span>
-            <h2 className="text-4xl font-bold text-white">My Projects</h2>
-            <span className="h-1 w-16 rounded-full bg-blue-400"></span>
+          <div className="inline-flex items-center gap-2 sm:gap-3 mb-4 flex-wrap justify-center">
+            <span className="h-1 w-8 sm:w-16 rounded-full bg-blue-400"></span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+              My Projects
+            </h2>
+            <span className="h-1 w-8 sm:w-16 rounded-full bg-blue-400"></span>
           </div>
-          <p className="max-w-2xl mx-auto text-sm text-gray-300">
+          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-gray-300">
             I build responsive React applications using modern tools like
             Tailwind CSS, Firebase, and icons from Ant Design.
           </p>
@@ -101,10 +103,19 @@ export const Project = () => {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Button
                     className="hover:text-blue-300"
-                     style={{ backgroundColor: "#0a0f2c" }}
+                    style={{ backgroundColor: "#0a0f2c" }}
                     size="small"
-                    label={<span className="hover:text-blue-300">{ project.button ?? "View Live" }</span>}
-                    onClick={() => window.open(project.liveUrl, "_blank")}
+                    disabled={!!project.button}
+                    label={
+                      <span
+                        className={`hover:text-blue-300 ${project.button ? "text-gray-400 cursor-not-allowed" : "text-blue-300"}`}
+                      >
+                        {project.button ?? "View Live"}
+                      </span>
+                    }
+                    onClick={() =>
+                      !project.button && window.open(project.liveUrl, "_blank")
+                    }
                   />
                   <span className="text-xs text-slate-400">
                     Built with {project.built}
