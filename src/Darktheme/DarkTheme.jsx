@@ -1,18 +1,24 @@
-// DarkTheme.jsx
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext(undefined);
 
 export const ThemeProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    const storedTheme = localStorage.getItem("theme");
 
-  // ✅ This is the missing piece — apply/remove "dark" class on <html>
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+    if (storedTheme) {
+      return storedTheme === "dark";
     }
+
+    return true;
+  });
+
+  useEffect(() => {
+    const theme = darkMode ? "dark" : "light";
+
+    document.documentElement.classList.toggle("dark", darkMode);
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
   }, [darkMode]);
 
   const toggleDark = () => setDarkMode((prev) => !prev);
@@ -26,6 +32,10 @@ export const ThemeProvider = ({ children }) => {
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
-  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
+
+  if (!context) {
+    throw new Error("useTheme must be used within a ThemeProvider");
+  }
+
   return context;
 };

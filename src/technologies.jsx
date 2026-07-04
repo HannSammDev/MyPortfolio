@@ -1,115 +1,110 @@
-import React from "react";
+import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "animate.css";
-import { useEffect } from "react";
-import { Card } from "primereact/card";
 
 const technologyList = [
   {
     label: "ReactJS",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-    color: "blue-300",
+    category: "Frontend",
   },
   {
     label: "JavaScript",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-    color: "yellow-500",
+    category: "Language",
   },
   {
-    label: "Tailwind",
-    src: "https://alfiecollins.com/assets/images/tailwindcss-logo.png",
-    color: "cyan-400",
+    label: "Tailwind CSS",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+    category: "Styling",
   },
   {
     label: "Bootstrap",
-    src: "https://e7.pngegg.com/pngimages/439/345/png-clipart-bootstrap-logo-thumbnail-tech-companies-thumbnail.png",
-    color: "purple-500",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+    category: "Styling",
   },
   {
     label: "Firebase",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
-    color: "yellow-500",
+    category: "Backend",
   },
   {
     label: "Ant Design",
     src: "https://images.seeklogo.com/logo-png/38/1/ant-design-logo-png_seeklogo-380495.png",
-    color: "teal-500",
+    category: "UI System",
   },
   {
     label: "HTML5",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-    color: "orange-500",
+    category: "Markup",
   },
   {
     label: "CSS3",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-    color: "blue-500",
+    category: "Styling",
   },
   {
     label: "Node.js",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-    color: "green-500",
+    category: "Runtime",
   },
   {
     label: "Git",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    color: "orange-500",
+    category: "Workflow",
   },
 ];
 
 export const Technologies = () => {
   useEffect(() => {
     AOS.init({
-      duration: 800,
+      duration: 700,
+      once: true,
+      offset: 80,
     });
   }, []);
 
   return (
-    <section
-      id="technologies"
-      className="relative z-10 px-4 py-10 lg:px-8 overflow-hidden"
-      style={{ backgroundColor: "#0a1628" }}
-    >
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8 text-center">
-          <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-4 flex-wrap">
-            <span className="h-1.5 w-8 sm:w-20 rounded-full bg-sky-500"></span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-              Technologies I Use
-            </h2>
-            <span className="h-1.5 w-8 sm:w-20 rounded-full bg-sky-500"></span>
-          </div>
-          <p className="mx-auto max-w-2xl text-xs sm:text-sm text-slate-300">
-            I build modern user experiences with React, Tailwind, Firebase, and
-            polished icon systems like Ant Design.
+    <section id="technologies" className="section-shell theme-section-alt">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 max-w-2xl">
+          <p className="section-kicker">Skills and tools</p>
+          <h2 className="theme-text mt-3 text-3xl font-bold sm:text-4xl">
+            Technologies I use to build reliable interfaces
+          </h2>
+          <p className="theme-muted mt-4 text-sm leading-7 sm:text-base">
+            A focused toolkit for responsive layouts, interactive React
+            components, Firebase-backed workflows, and clean deployment-ready
+            UI.
           </p>
         </div>
 
-        <Card
-          className="border border-slate-700 p-6 shadow-xl backdrop-blur-md"
-          style={{ backgroundColor: "#0d1f3c" }}
-        >
-          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-            {technologyList.map((tech) => (
-              <div
-                key={tech.label}
-                data-aos="fade-up"
-                className="group rounded-3xl border border-slate-700 px-5 py-7 text-center transition duration-300 hover:-translate-y-1 hover:border-sky-500"
-                style={{ backgroundColor: "#112240" }}
-              >
-                <img
-                  alt={`${tech.label} logo`}
-                  src={tech.src}
-                  className="mx-auto mb-4 h-12 w-12 object-contain transition duration-300 group-hover:scale-110"
-                />
-                <p className="text-sm font-semibold text-slate-100">
-                  {tech.label}
-                </p>
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          {technologyList.map((tech) => (
+            <div
+              key={tech.label}
+              data-aos="fade-up"
+              className="theme-card group rounded-lg p-4 transition hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)]"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white">
+                  <img
+                    alt={`${tech.label} logo`}
+                    src={tech.src}
+                    className="h-8 w-8 object-contain transition duration-300 group-hover:scale-110"
+                  />
+                </span>
+                <div className="min-w-0">
+                  <p className="theme-text truncate text-sm font-bold">
+                    {tech.label}
+                  </p>
+                  <p className="theme-subtle mt-1 text-xs">{tech.category}</p>
+                </div>
               </div>
-            ))}
-          </div>
-        </Card>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,34 +1,30 @@
 import React from "react";
+import { ScrollTop } from "primereact/scrolltop";
 import { MainPage } from "./header";
-// import { Test } from "./test";
 import { Home } from "./homepage";
+import { Technologies } from "./technologies";
 import { Project } from "./project";
 import { About } from "./about";
-import { Technologies } from "./technologies";
-import {ScrollTop} from 'primereact/scrolltop'
 import { Footer } from "./footer";
+
 export const Layout = () => {
-    return (
-      <>
-        <ScrollTop
-          className="d-flex justify-center align-center bg-blue-500 text-white  shadow-lg"
-          style={{
-            width: "2.5rem",
-            height: "2.5rem",
-            backgroundColor: " rgb(3, 3, 78)",
-            display: "flex",
-            alignItems: "center",
-            justifyItems: "center",
-            
-          }}
-        />
-        <MainPage />
-        <Home />
-        <Technologies />
-        <Project />
-        <About />
-        <Footer />
-        {/* <Test /> */}
-      </>
-    );
-}
+  return (
+    <>
+      <ScrollTop
+        className="flex items-center justify-center rounded-lg border border-white/10 bg-slate-950 text-white shadow-lg"
+        style={{
+          width: "2.75rem",
+          height: "2.75rem",
+          right: "1rem",
+          bottom: "1rem",
+        }}
+      />
+      <MainPage />
+      <Home />
+      <Technologies />
+      <Project />
+      <About />
+      <Footer />
+    </>
+  );
+};
