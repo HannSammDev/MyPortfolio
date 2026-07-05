@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   color: var(--text-main);
   background: var(--page-bg);
   font-family:
@@ -33,6 +34,7 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --page-bg: #f4f8fb;
   --section-bg: #f8fbff;
   --section-alt-bg: #eef6fb;
@@ -66,6 +68,10 @@ body {
   padding: 0;
   overflow-x: hidden;
   background: var(--page-bg);
+  color: var(--text-main);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 section {
@@ -115,6 +121,11 @@ a:focus-visible {
   background: var(--surface-strong);
   box-shadow: 0 24px 70px rgba(2, 6, 23, 0.3);
   backdrop-filter: blur(18px);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
 }
 
 .theme-section {
@@ -142,17 +153,29 @@ a:focus-visible {
 .theme-card {
   border: 1px solid var(--border-soft);
   background: var(--surface);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .theme-chip {
   border: 1px solid var(--border-soft);
   background: var(--surface-soft);
   color: var(--text-muted);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 .theme-tag {
   background: var(--tag-bg);
   color: var(--text-muted);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .theme-toggle {
@@ -170,7 +193,8 @@ a:focus-visible {
   box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
   transition:
     background 180ms ease,
-    border-color 180ms ease;
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 .theme-toggle:hover {

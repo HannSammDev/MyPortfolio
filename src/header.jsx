@@ -86,7 +86,7 @@ export const MainPage = () => {
                 HS Dev
               </span>
               <span className="text-xs font-medium text-[var(--accent)]">
-                Frontend Developer
+                Web Developer
               </span>
             </a>
 
@@ -101,7 +101,11 @@ export const MainPage = () => {
                 <span className="theme-toggle__thumb">
                   {darkMode ? <FiMoon /> : <FiSun />}
                 </span>
-                <FiSun className="theme-toggle__icon" aria-hidden="true" />
+                {darkMode ? (
+                  <FiSun className="theme-toggle__icon" aria-hidden="true" />
+                ) : (
+                  <FiMoon className="theme-toggle__icon" aria-hidden="true" />
+                )}
               </button>
 
               <button
@@ -160,7 +164,11 @@ export const MainPage = () => {
                     <span className="theme-toggle__thumb">
                       {darkMode ? <FiMoon /> : <FiSun />}
                     </span>
-                    <FiSun className="theme-toggle__icon" aria-hidden="true" />
+                    {darkMode ? (
+                      <FiSun className="theme-toggle__icon" aria-hidden="true" />
+                    ) : (
+                      <FiMoon className="theme-toggle__icon" aria-hidden="true" />
+                    )}
                   </button>
                 </li>
               </ul>

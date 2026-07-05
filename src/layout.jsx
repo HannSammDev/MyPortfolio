@@ -11,7 +11,7 @@ export const Layout = () => {
   return (
     <>
       <ScrollTop
-        className="flex items-center justify-center rounded-lg border border-white/10 bg-slate-950 text-white shadow-lg"
+        className="flex items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--surface-strong)] text-[var(--text-main)] shadow-lg"
         style={{
           width: "2.75rem",
           height: "2.75rem",

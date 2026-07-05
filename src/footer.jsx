@@ -23,15 +23,15 @@ const contactLinks = [
 
 export const Footer = () => {
   return (
-    <footer id="contact" className="bg-[#07111f] px-4 py-12 text-slate-300">
-      <div className="mx-auto max-w-6xl rounded-lg border border-white/10 bg-white/5 p-6 sm:p-8">
+    <footer id="contact" className="theme-section px-4 py-12">
+      <div className="glass-panel mx-auto max-w-6xl rounded-lg p-6 sm:p-8">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <p className="section-kicker">Contact</p>
-            <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="theme-text mt-3 text-2xl font-bold sm:text-3xl">
               Let&apos;s build something useful.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">
+            <p className="theme-muted mt-3 max-w-xl text-sm leading-7">
               Send a message for portfolio feedback, collaboration, internship
               opportunities, or web development work.
             </p>
@@ -39,14 +39,14 @@ export const Footer = () => {
 
           <a
             href="mailto:hannsammbeleganio@gmail.com"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--accent-strong)] px-5 py-3 text-sm font-bold text-[var(--accent-contrast)] transition hover:opacity-90"
           >
             hannsammbeleganio@gmail.com
             <FiArrowUpRight aria-hidden="true" />
           </a>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
+        <div className="mt-8 flex flex-wrap gap-3 border-t border-[var(--border-soft)] pt-6">
           {contactLinks.map((link) => (
             <a
               key={link.label}
@@ -56,7 +56,7 @@ export const Footer = () => {
                 link.href.startsWith("http") ? "noopener noreferrer" : undefined
               }
               aria-label={`${link.label} contact link`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-slate-950/50 text-slate-200 transition hover:border-sky-300/50 hover:text-sky-200"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-soft)] bg-[var(--surface-soft)] text-[var(--text-main)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               {React.createElement(link.icon, {
                 size: 21,
@@ -66,7 +66,7 @@ export const Footer = () => {
           ))}
         </div>
 
-        <p className="mt-8 text-sm text-slate-500">
+        <p className="theme-subtle mt-8 text-sm">
           &copy; {new Date().getFullYear()} HS Dev. All rights reserved.
         </p>
       </div>

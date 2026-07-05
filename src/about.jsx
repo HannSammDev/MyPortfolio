@@ -18,10 +18,10 @@ export const About = () => {
   }, []);
 
   return (
-    <section id="about" className="section-shell bg-[#0b1829]">
+    <section id="about" className="section-shell theme-section-alt">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
         <div data-aos="fade-right" className="order-2 lg:order-1">
-          <div className="mx-auto max-w-sm overflow-hidden rounded-lg border border-white/10 bg-white/5 p-3 lg:max-w-none">
+          <div className="glass-panel mx-auto max-w-sm overflow-hidden rounded-lg p-3 lg:max-w-none">
             <img
               className="aspect-[4/5] w-full rounded-lg object-cover object-top"
               src="./internpic.jpg"
@@ -32,16 +32,16 @@ export const About = () => {
 
         <div data-aos="fade-left" className="order-1 lg:order-2">
           <p className="section-kicker">About me</p>
-          <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
+          <h2 className="theme-text mt-3 text-3xl font-bold leading-tight sm:text-4xl">
             Frontend developer with a practical full-stack mindset
           </h2>
-          <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
+          <p className="theme-muted mt-5 text-sm leading-7 sm:text-base">
             I&apos;m Sam, a BS Information Technology graduate who has been
             building websites and web systems since college. My Software
             Developer Internship helped me turn classroom practice into real
             project delivery, collaboration, and user-focused decisions.
           </p>
-          <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+          <p className="theme-muted mt-4 text-sm leading-7 sm:text-base">
             Since graduating in 2025, I&apos;ve continued improving my React,
             Tailwind CSS, Firebase, and UI design skills. I like building
             interfaces that are easy to understand, responsive on small screens,
@@ -52,7 +52,7 @@ export const About = () => {
             {highlights.map((item) => (
               <li
                 key={item}
-                className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm font-semibold leading-6 text-slate-200"
+                className="theme-card rounded-lg p-4 text-sm font-semibold leading-6"
               >
                 {item}
               </li>
@@ -61,7 +61,7 @@ export const About = () => {
 
           <a
             href="mailto:hannsammbeleganio@gmail.com"
-            className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+            className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--accent-strong)] px-5 py-3 text-sm font-bold text-[var(--accent-contrast)] transition hover:opacity-90"
           >
             Email me
             <FiMail aria-hidden="true" />

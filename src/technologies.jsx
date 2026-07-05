@@ -88,7 +88,7 @@ export const Technologies = () => {
               className="theme-card group rounded-lg p-4 transition hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)]"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-soft)]">
                   <img
                     alt={`${tech.label} logo`}
                     src={tech.src}

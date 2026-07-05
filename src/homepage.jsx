@@ -31,7 +31,7 @@ export const Home = () => {
               Hi, I&apos;m Sam. I build practical, polished web experiences.
             </h1>
             <p className="theme-muted mt-5 max-w-xl text-base leading-8 sm:text-lg lg:mx-0 mx-auto">
-              Frontend-focused developer using React, Tailwind CSS, and
+              Web developer using React, Tailwind CSS, and
               Firebase to turn ideas into responsive websites and web systems.
             </p>
 
@@ -109,7 +109,7 @@ export const Home = () => {
                 {[
                   ["2025", "Graduate"],
                   ["React", "Main stack"],
-                  ["Cebu", "Philippines"],
+                  ["Negros Occ.", "Philippines"],
                 ].map(([value, label]) => (
                   <div key={label} className="rounded-lg bg-[var(--surface-soft)] px-2 py-2">
                     <p className="text-xs font-bold text-[var(--text-main)] sm:text-sm">

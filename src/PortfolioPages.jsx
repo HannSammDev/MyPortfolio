@@ -78,23 +78,21 @@ export const Landingpage = () => {
   const PageIcon = page.icon;
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+    <main className="theme-section min-h-screen px-4 py-8">
       <div className="mx-auto max-w-4xl">
         <a
           href="/"
-          className="mb-6 inline-flex text-sm font-semibold text-slate-600 hover:text-slate-950"
+          className="theme-muted mb-6 inline-flex text-sm font-semibold hover:text-[var(--text-main)]"
         >
           Back to portfolio
         </a>
 
         <div className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-700">
-            Portfolio showcase
-          </p>
-          <h1 className="mt-2 text-3xl font-bold">Page type demos</h1>
+          <p className="section-kicker">Portfolio showcase</p>
+          <h1 className="theme-text mt-2 text-3xl font-bold">Page type demos</h1>
         </div>
 
-        <div className="mb-8 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <div className="mb-8 flex flex-wrap gap-2 border-b border-[var(--border-soft)] pb-3">
           {Object.entries(demos).map(([id, item]) => {
             return (
               <button
@@ -103,8 +101,8 @@ export const Landingpage = () => {
                 onClick={() => setActive(id)}
                 className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${
                   active === id
-                    ? "bg-slate-950 text-white"
-                    : "bg-white text-slate-600 hover:bg-slate-100"
+                    ? "bg-[var(--accent-strong)] text-[var(--accent-contrast)]"
+                    : "bg-[var(--surface-soft)] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-main)]"
                 }`}
               >
                 {React.createElement(item.icon, {
@@ -117,20 +115,20 @@ export const Landingpage = () => {
           })}
         </div>
 
-        <section className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <section className="theme-card rounded-lg p-6 sm:p-8">
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-800">
+              <span className="theme-tag inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-bold">
                 <PageIcon size={14} aria-hidden="true" />
                 {page.eyebrow}
               </span>
-              <h2 className="mt-5 max-w-xl text-3xl font-bold leading-tight">
+              <h2 className="theme-text mt-5 max-w-xl text-3xl font-bold leading-tight">
                 {page.title}
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
+              <p className="theme-muted mt-4 max-w-2xl text-sm leading-7">
                 {page.description}
               </p>
-              <button className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-sky-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-sky-800">
+              <button className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-[var(--accent-strong)] px-5 py-3 text-sm font-bold text-[var(--accent-contrast)] transition hover:opacity-90">
                 {page.action}
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
@@ -138,9 +136,9 @@ export const Landingpage = () => {
 
             <div className="grid grid-cols-3 gap-3 md:w-64 md:grid-cols-1">
               {page.stats.map(([value, label]) => (
-                <div key={label} className="rounded-lg bg-slate-50 p-4">
-                  <p className="text-xl font-bold">{value}</p>
-                  <p className="mt-1 text-xs text-slate-500">{label}</p>
+                <div key={label} className="theme-card rounded-lg p-4">
+                  <p className="theme-text text-xl font-bold">{value}</p>
+                  <p className="theme-subtle mt-1 text-xs">{label}</p>
                 </div>
               ))}
             </div>
@@ -151,15 +149,17 @@ export const Landingpage = () => {
           {services.map((service) => (
             <article
               key={service.title}
-              className="rounded-lg border border-slate-200 bg-white p-5"
+              className="theme-card rounded-lg p-5"
             >
               {React.createElement(service.icon, {
-                className: "text-sky-700",
+                className: "text-[var(--accent)]",
                 size: 22,
                 "aria-hidden": true,
               })}
-              <h3 className="mt-4 text-sm font-bold">{service.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
+              <h3 className="theme-text mt-4 text-sm font-bold">
+                {service.title}
+              </h3>
+              <p className="theme-muted mt-2 text-sm leading-6">
                 {service.desc}
               </p>
             </article>
