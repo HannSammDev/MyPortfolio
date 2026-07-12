@@ -41,7 +41,7 @@ const projectData = [
       "HealthFirst Clinic concept for booking appointments, finding branches, and accessing medical services.",
     tech: ["ReactJS", "JavaScript", "Tailwind", "Firebase"],
     built: "React + Tailwind",
-    status: "Coming soon",
+    status: "Soon",
   },
 ];
 
@@ -49,7 +49,7 @@ export const Project = () => {
   useEffect(() => {
     AOS.init({
       duration: 700,
-      once: true,
+      once: false,
       offset: 80,
     });
   }, []);

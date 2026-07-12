@@ -141,7 +141,7 @@ export const MainPage = () => {
                       <a
                         href={item.href}
                         onClick={() => setIsOpen(false)}
-                        className={`block rounded-lg px-4 py-3 transition lg:py-2 ${
+                        className={`block rounded-lg px-4 py-3 transition lg:py-2 hover:text-black ${
                           isActive
                             ? "bg-[var(--active-bg)] text-[var(--active-text)]"
                             : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-main)]"
