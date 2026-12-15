@@ -8,8 +8,9 @@ import { FiArrowRight, FiMail } from "react-icons/fi";
 const skills = [
   "ReactJS",
   "Tailwind CSS",
-  "Firebase",
   "JavaScript",
+  "Firebase",
+  "Supabase",
   "UI Design",
 ];
 
@@ -105,7 +106,7 @@ export const Home = () => {
           <div className="glass-panel rounded-lg p-3">
             <div className="overflow-hidden rounded-lg bg-[var(--tag-bg)]">
               <Image
-                src="./profile.jpg"
+                src="./ID_Pic.png"
                 alt="Portrait of Hann Samm Beleganio"
                 preview
                 imageClassName="aspect-[4/5] w-full object-cover object-top"
